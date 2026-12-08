@@ -59,3 +59,22 @@ h1{margin:0;font:400 clamp(34px,6vw,54px)/1.08 Georgia,"Times New Roman",serif;l
 .page .note{color:var(--mut);font-size:14px}
 .page address{font-style:normal}
 .fill{background:#F1DFC2;padding:0 4px}
+
+/* large screens: scale the whole composition up instead of leaving it small in the middle */
+@media (min-width:1500px){
+  .content{max-width:clamp(520px,38vw,860px);padding-top:clamp(40px,7svh,120px);padding-bottom:28px}
+  .mono{width:clamp(150px,11vw,280px);margin-bottom:clamp(22px,1.6vw,36px)}
+  .wordmark{font-size:clamp(15px,1.05vw,24px);margin-bottom:clamp(26px,2vw,44px)}
+  h1{font-size:clamp(54px,4.2vw,104px)}
+  .rule{width:clamp(44px,3.2vw,80px);margin:clamp(26px,2vw,44px) auto}
+  .lede{max-width:clamp(430px,30vw,700px);font-size:clamp(17px,1.15vw,26px);margin-bottom:clamp(32px,2.4vw,56px)}
+  .signup{max-width:clamp(460px,32vw,760px)}
+  .row input,.row button{height:clamp(52px,3.4vw,76px);font-size:clamp(16px,1vw,22px)}
+  .row button{font-size:clamp(13px,.8vw,18px);padding:0 clamp(22px,1.6vw,40px)}
+  .consent{font-size:clamp(13px,.82vw,18px)}
+  .consent input{width:clamp(16px,1vw,22px);height:clamp(16px,1vw,22px)}
+  .msg{font-size:clamp(15px,1vw,22px)}
+  .foot{max-width:clamp(920px,70vw,1800px);font-size:clamp(12px,.72vw,16px)}
+  .foot-mark{width:clamp(34px,2.2vw,52px);height:auto}
+  .arch{height:min(100svh,1600px);opacity:.5}
+}
