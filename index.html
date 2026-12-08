@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DENNON · Coming soon</title>
+<meta name="claude:search" content="Coming soon page for DENNON leather goods with an email signup form for the waiting list. Cream page with a fine brass stone-arch line drawing, the DN monogram, a serif headline and a consent checkbox. Links to Impressum and privacy pages.">
+<meta name="description" content="DENNON leather goods. Nothing ordinary. Nothing overlooked. Join the list to be first to see the collection.">
+<meta property="og:title" content="DENNON">
+<meta property="og:description" content="Nothing ordinary. Nothing overlooked. Join the list to be first to see the collection.">
+<meta property="og:image" content="https://houseofdennon.com/assets/dennon-keystone.png">
+<meta property="og:url" content="https://houseofdennon.com/">
+<meta name="theme-color" content="#F4F0E9">
+<link rel="icon" type="image/png" href="assets/dennon-keystone.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="home">
+<main class="stage">
+  <svg class="arch" viewBox="0 0 600 760" aria-hidden="true" preserveAspectRatio="xMidYMax meet">
+    <!-- a stone arch: straight jambs, impost blocks, semicircular head with voussoir joints -->
+    <g fill="none" stroke="currentColor" stroke-width="1.2">
+      <path d="M90 760 V330 A210 210 0 0 1 510 330 V760"/>
+      <path d="M60 760 V330 A240 240 0 0 1 540 330 V760"/>
+      <rect x="48" y="318" width="54" height="16"/>
+      <rect x="498" y="318" width="54" height="16"/>
+      <path d="M499.7 265.1 L528.3 255.8 M469.9 206.6 L494.2 188.9 M423.4 160.1 L441.1 135.8 M364.9 130.3 L374.2 101.7 M235.1 130.3 L225.8 101.7 M176.6 160.1 L158.9 135.8 M130.1 206.6 L105.8 188.9 M100.3 265.1 L71.7 255.8"/>
+    </g>
+  </svg>
+
+  <div class="content">
+    <img class="mono" src="assets/dennon-dn.svg" width="262" height="208" alt="DENNON monogram">
+    <p class="wordmark">DENNON</p>
+    <h1>Nothing ordinary.<br>Nothing overlooked.</h1>
+    <span class="rule" aria-hidden="true"></span>
+    <p class="lede">A house of leather goods from Wiesbaden, made with mastery in every detail. The first collection is on its way. Join the list to see it before anyone else.</p>
+
+    <form id="signup" class="signup" method="POST" action="https://0b768dc1.sibforms.com/serve/MUIFAHeLH6dxYFovGmRJv7XiJkN_kfNeG_PuECXaq4y-BZR0bWwaAV3twrrh_6fbe1PbyFi2JOsTannjo6BtDe9ada6_UvPGu4MYaoRb4QVgUhKo3TKBQXtmx4TMFCdnOQ32TapfbR7YsW_Q1H_nXJS4FaNRze5xFu9IHg-a6Qejhhpzjum7Uw5qUpI7loCZ7ffc39QaX3_uP4yhIA==?isAjax=1" novalidate>
+      <label class="sr" for="EMAIL">Email address</label>
+      <div class="row">
+        <input id="EMAIL" name="EMAIL" type="email" autocomplete="email" placeholder="Your email address" required>
+        <button type="submit">Join the list</button>
+      </div>
+      <!-- spam trap, people never see or fill this -->
+      <input class="trap" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="locale" value="en">
+      <label class="consent">
+        <input type="checkbox" name="OPT_IN" value="1" required>
+        <span>Yes, send me news from DENNON by email. I can unsubscribe at any time. Details in the <a href="datenschutz.html">privacy policy</a>.</span>
+      </label>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+
+  <footer class="foot">
+    <nav class="social" aria-label="DENNON on social media">
+      <a href="https://instagram.com/houseofdennon" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/houseofdennon" rel="noopener">Facebook</a>
+      <a href="https://pinterest.com/houseofdennon" rel="noopener">Pinterest</a>
+      <a href="https://www.youtube.com/@houseofdennon" rel="noopener">YouTube</a>
+    </nav>
+    <img class="foot-mark" src="assets/dennon-keystone.png" width="40" height="40" alt="">
+    <nav class="legal" aria-label="Legal">
+      <span>© 2026 DENNON</span>
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+    </nav>
+  </footer>
+</main>
+
+<script>
+(() => {
+  const f = document.getElementById('signup'), msg = document.getElementById('msg');
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = f.EMAIL.value.trim();
+    msg.className = 'msg';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'Please enter a valid email address.'; msg.classList.add('err'); f.EMAIL.focus(); return; }
+    if (!f.OPT_IN.checked) { msg.textContent = 'Please tick the box so we may email you.'; msg.classList.add('err'); return; }
+    if (f.email_address_check.value) return;
+    const btn = f.querySelector('button'); btn.disabled = true; btn.textContent = 'One moment';
+    try {
+      await fetch(f.action, { method: 'POST', body: new FormData(f), mode: 'no-cors' });
+      f.querySelector('.row').hidden = true; f.querySelector('.consent').hidden = true;
+      msg.innerHTML = '<strong>Almost there.</strong> We have sent you an email. Please click the link inside to confirm your place on the list.';
+    } catch (err) {
+      btn.disabled = false; btn.textContent = 'Join the list';
+      msg.textContent = 'Something went wrong. Please try again in a moment.'; msg.classList.add('err');
+    }
+  });
+})();
+</script>
+</body>
+</html>
